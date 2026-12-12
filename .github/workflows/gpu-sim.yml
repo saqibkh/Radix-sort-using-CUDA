@@ -60,7 +60,7 @@ jobs:
             vgpu run "./build/$prog" "$@" 2>&1 | tee "build/$prog.log"
             grep -q 'virtual GPU platform initialized' "build/$prog.log"
             grep -q "$marker" "build/$prog.log"
-            ! grep -q '^ERROR\|failed' "build/$prog.log"
+            if grep -q '^ERROR\|failed' "build/$prog.log"; then echo "::error::found '^ERROR|failed' in the output"; exit 1; fi
           }
           run histogram_test 'GPU HISTOGRAM VALID'
           run integration_test 'INTEGRATION VALID'
